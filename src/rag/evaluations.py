@@ -82,7 +82,7 @@ def run_evaluation(mode: str):
             "retrieved_contexts": [doc.page_content for doc in documents],
         })
 
-    ragas_llm = LangchainLLMWrapper(llm)
+    ragas_llm = LangchainLLMWrapper(llm, bypass_temperature=True, bypass_n=True)
     ragas_embeddings = LangchainEmbeddingsWrapper(get_embeddings())
     metrics = [
         ContextPrecision(llm=ragas_llm),
